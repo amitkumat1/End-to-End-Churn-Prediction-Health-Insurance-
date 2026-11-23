@@ -11,6 +11,9 @@ import numpy as np
 import pandas as pd  
 from sklearn.model_selection import train_test_split
 
+from src.component.Data_Transformation import DataTransformation
+from src.component.Data_Transformation import DataTransformationConfig
+
 from src.pipeline.exception import CustomException
 
 from dataclasses import dataclass
@@ -57,3 +60,6 @@ class DataIngestion:
 if __name__ == '__main__':
     obj = DataIngestion()
     train_data, test_data = obj.initiate_data_ingestion()
+
+    data_transformation = DataTransformation()
+    train_arr,test_arr,_ = data_transformation.initiate_data_transformation(train_data, test_data)

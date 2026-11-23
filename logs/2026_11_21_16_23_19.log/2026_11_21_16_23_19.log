@@ -1,0 +1,8 @@
+[2026-11-21 16:23:29,859] 32 root - INFO - Data Ingestion started
+[2026-11-21 16:23:29,963] 37 root - INFO - Read the dataset as DataFrame
+[2026-11-21 16:23:30,747] 43 root - INFO - Train test split initiated
+[2026-11-21 16:23:31,360] 49 root - INFO - Ingestion of the data is completed
+[2026-11-21 16:23:31,468] 60 root - INFO - Read train and test data completed
+[2026-11-21 16:23:31,468] 62 root - INFO - Obtaining preprocessing object
+[2026-11-21 16:23:31,468] 42 root - INFO - Categorical columns: ['Gender', 'Location', 'Occupation', 'Coverage_Type', 'Payment_Method']
+[2026-11-21 16:23:31,468] 43 root - INFO - Numerical columns: ['Income_INR', 'Family_Members', 'Owns_Car', 'Tenure_Months', 'Num_Policies', 'Policy_Premium', 'Auto_Renewal', 'Add_Ons_Used', 'Claim_Frequency', 'Claim_Amount', 'Claim_Rejection_Count', 'Settlement_Time_Days', 'Support_Interactions', 'Days_Since_Last_Interaction', 'CSAT_Score', 'Policy_Usage_Frequency', 'Policy_Usage_Duration', 'Policy_Usage_Type', 'Premium_Hike_Trend_%', 'Age', 'Churn']
