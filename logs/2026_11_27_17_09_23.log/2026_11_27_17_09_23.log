@@ -1,0 +1,9 @@
+[2026-11-27 17:09:26,013] 97 werkzeug - WARNING -  * Debugger is active!
+[2026-11-27 17:09:26,019] 97 werkzeug - INFO -  * Debugger PIN: 255-623-946
+[2026-11-27 17:09:30,071] 97 werkzeug - INFO - 127.0.0.1 - - [27/Nov/2026 17:09:30] "GET / HTTP/1.1" 200 -
+[2026-11-27 17:09:30,159] 97 werkzeug - INFO - 127.0.0.1 - - [27/Nov/2026 17:09:30] "GET /favicon.ico HTTP/1.1" 404 -
+[2026-11-27 17:09:43,138] 97 werkzeug - INFO - 127.0.0.1 - - [27/Nov/2026 17:09:43] "GET /predict HTTP/1.1" 200 -
+[2026-11-27 17:10:22,276] 98 root - INFO - Dataframe Gathered
+[2026-11-27 17:10:22,772] 97 werkzeug - INFO - 127.0.0.1 - - [27/Nov/2026 17:10:22] "POST /predict HTTP/1.1" 200 -
+[2026-11-27 17:11:56,232] 98 root - INFO - Dataframe Gathered
+[2026-11-27 17:11:56,279] 97 werkzeug - INFO - 127.0.0.1 - - [27/Nov/2026 17:11:56] "POST /predict HTTP/1.1" 200 -

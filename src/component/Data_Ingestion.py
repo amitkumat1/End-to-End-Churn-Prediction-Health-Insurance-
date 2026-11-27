@@ -14,6 +14,9 @@ from sklearn.model_selection import train_test_split
 from src.component.Data_Transformation import DataTransformation
 from src.component.Data_Transformation import DataTransformationConfig
 
+from src.component.Model import ModelTrainer
+from src.component.Model import ModelTrainerConfig
+
 from src.pipeline.exception import CustomException
 
 from dataclasses import dataclass
@@ -63,3 +66,6 @@ if __name__ == '__main__':
 
     data_transformation = DataTransformation()
     train_arr,test_arr,_ = data_transformation.initiate_data_transformation(train_data, test_data)
+
+    model_trainer = ModelTrainer()
+    print(model_trainer.initiate_model_trainer(train_arr, test_arr))

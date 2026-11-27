@@ -1,0 +1,11 @@
+[2026-11-25 13:50:04,799] 35 root - INFO - Data Ingestion started
+[2026-11-25 13:50:04,945] 40 root - INFO - Read the dataset as DataFrame
+[2026-11-25 13:50:05,623] 46 root - INFO - Train test split initiated
+[2026-11-25 13:50:06,311] 52 root - INFO - Ingestion of the data is completed
+[2026-11-25 13:50:06,422] 60 root - INFO - Read train and test data completed
+[2026-11-25 13:50:06,422] 62 root - INFO - Obtaining preprocessing object
+[2026-11-25 13:50:06,422] 42 root - INFO - Categorical columns: ['Gender', 'Location', 'Occupation', 'Coverage_Type', 'Payment_Method']
+[2026-11-25 13:50:06,422] 43 root - INFO - Numerical columns: ['Income_INR', 'Family_Members', 'Owns_Car', 'Tenure_Months', 'Num_Policies', 'Policy_Premium', 'Auto_Renewal', 'Add_Ons_Used', 'Claim_Frequency', 'Claim_Rejection_Count', 'Settlement_Time_Days', 'Support_Interactions', 'Days_Since_Last_Interaction', 'CSAT_Score', 'Premium_Hike_Trend_%', 'Age']
+[2026-11-25 13:50:06,427] 76 root - INFO - Applying preprocessing object on training dataframe and testing dataframe.
+[2026-11-25 13:50:06,900] 84 root - INFO - Saved preprocessing object.
+[2026-11-25 13:50:06,912] 26 root - INFO - Splitting training and testing data

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Health Insurance Churn Prediction</title>
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #172033;
+            background: #f3f6fb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 32px 16px;
+        }
+
+        main {
+            width: min(100%, 900px);
+            margin: 0 auto;
+            padding: 32px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 12px 32px rgba(30, 50, 90, 0.1);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+        }
+
+        .intro {
+            margin: 0 0 28px;
+            color: #566176;
+            line-height: 1.5;
+        }
+
+        fieldset {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin: 0 0 24px;
+            padding: 20px;
+            border: 1px solid #dce3ee;
+            border-radius: 12px;
+        }
+
+        legend {
+            padding: 0 8px;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        label {
+            display: grid;
+            gap: 7px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        input,
+        select {
+            width: 100%;
+            min-height: 42px;
+            padding: 9px 11px;
+            border: 1px solid #c8d1df;
+            border-radius: 7px;
+            background: #fff;
+            color: inherit;
+            font: inherit;
+        }
+
+        input:focus,
+        select:focus {
+            outline: 3px solid rgba(37, 99, 235, 0.18);
+            border-color: #2563eb;
+        }
+
+        button {
+            min-height: 46px;
+            padding: 0 22px;
+            border: 0;
+            border-radius: 8px;
+            background: #2459d3;
+            color: #fff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1948b7;
+        }
+
+        .result {
+            margin: 0 0 24px;
+            padding: 16px;
+            border-radius: 9px;
+            background: #eef5ff;
+            line-height: 1.5;
+        }
+
+        .result strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 560px) {
+            main {
+                padding: 22px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Health Insurance Churn Prediction</h1>
+        <p class="intro">Enter the policyholder details to estimate whether they are likely to churn. Fields and options are based on the available churn dataset.</p>
+
+        {% if results is defined %}
+        <div class="result" role="status" aria-live="polite">
+            {% if results == 1 %}
+            <strong>Churn risk predicted</strong>
+            The model predicts that this policyholder is likely to churn.
+            {% else %}
+            <strong>No churn predicted</strong>
+            The model predicts that this policyholder is likely to remain.
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <form action="{{ url_for('predict') }}" method="post">
+            <fieldset>
+                <legend>Policyholder profile</legend>
+                <label for="Age">Age
+                    <input id="Age" name="Age" type="number" min="18" max="74" value="35" required>
+                </label>
+                <label for="Gender">Gender
+                    <select id="Gender" name="Gender" required>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                    </select>
+                </label>
+                <label for="Location">Location
+                    <select id="Location" name="Location" required>
+                        <option value="Tier 1">Tier 1</option>
+                        <option value="Tier 2">Tier 2</option>
+                        <option value="Tier 3">Tier 3</option>
+                    </select>
+                </label>
+                <label for="Income_INR">Annual income (INR)
+                    <input id="Income_INR" name="Income_INR" type="number" min="21000" max="21327000" step="any" value="500000" required>
+                </label>
+                <label for="Family_Members">Family members
+                    <select id="Family_Members" name="Family_Members" required>
+                        <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option>
+                    </select>
+                </label>
+                <label for="Owns_Car">Owns a car
+                    <select id="Owns_Car" name="Owns_Car" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </label>
+                <label for="Occupation">Occupation
+                    <select id="Occupation" name="Occupation" required>
+                        <option value="Business">Business</option>
+                        <option value="Salaried">Salaried</option>
+                        <option value="Self-Employed">Self-employed</option>
+                    </select>
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Policy details</legend>
+                <label for="Tenure_Months">Customer tenure (months)
+                    <input id="Tenure_Months" name="Tenure_Months" type="number" min="1" max="119" value="24" required>
+                </label>
+                <label for="Num_Policies">Number of policies
+                    <select id="Num_Policies" name="Num_Policies" required>
+                        <option>1</option><option>2</option><option>3</option><option>4</option>
+                    </select>
+                </label>
+                <label for="Policy_Premium">Policy premium (INR)
+                    <input id="Policy_Premium" name="Policy_Premium" type="number" min="5000" max="49999" step="any" value="15000" required>
+                </label>
+                <label for="Coverage_Type">Coverage type
+                    <select id="Coverage_Type" name="Coverage_Type" required>
+                        <option value="Basic">Basic</option>
+                        <option value="Comprehensive">Comprehensive</option>
+                        <option value="Premium">Premium</option>
+                    </select>
+                </label>
+                <label for="Payment_Method">Payment frequency
+                    <select id="Payment_Method" name="Payment_Method" required>
+                        <option value="Monthly">Monthly</option>
+                        <option value="Quarterly">Quarterly</option>
+                        <option value="Yearly">Yearly</option>
+                    </select>
+                </label>
+                <label for="Auto_Renewal">Auto renewal
+                    <select id="Auto_Renewal" name="Auto_Renewal" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </label>
+                <label for="Add_Ons_Used">Add-ons used
+                    <select id="Add_Ons_Used" name="Add_Ons_Used" required>
+                        <option>0</option><option>1</option><option>2</option><option>3</option>
+                    </select>
+                </label>
+                <label for="Premium_Hike_Trend_Percent">Premium hike trend (%)
+                    <input id="Premium_Hike_Trend_Percent" name="Premium_Hike_Trend_Percent" type="number" min="0" max="25" step="0.1" value="5" required>
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Claims and service</legend>
+                <label for="Claim_Frequency">Claim frequency
+                    <select id="Claim_Frequency" name="Claim_Frequency" required>
+                        <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+                    </select>
+                </label>
+                <label for="Claim_Rejection_Count">Claim rejections
+                    <select id="Claim_Rejection_Count" name="Claim_Rejection_Count" required>
+                        <option>0</option><option>1</option><option>2</option>
+                    </select>
+                </label>
+                <label for="Settlement_Time_Days">Average settlement time (days)
+                    <input id="Settlement_Time_Days" name="Settlement_Time_Days" type="number" min="0" max="59" step="any" value="0" required>
+                </label>
+                <label for="Support_Interactions">Support interactions
+                    <input id="Support_Interactions" name="Support_Interactions" type="number" min="0" max="9" value="2" required>
+                </label>
+                <label for="Days_Since_Last_Interaction">Days since last interaction
+                    <input id="Days_Since_Last_Interaction" name="Days_Since_Last_Interaction" type="number" min="1" max="179" step="any" value="30" required>
+                </label>
+                <label for="CSAT_Score">Customer satisfaction score
+                    <select id="CSAT_Score" name="CSAT_Score" required>
+                        <option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option>
+                    </select>
+                </label>
+            </fieldset>
+
+            <button type="submit">Predict churn</button>
+        </form>
+        <h2>THE  prediction is {{results}}</h2>
+    </main>
+</body>
+</html>
